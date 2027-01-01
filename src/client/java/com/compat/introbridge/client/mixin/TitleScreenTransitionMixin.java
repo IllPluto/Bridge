@@ -45,7 +45,3 @@ public class TitleScreenTransitionMixin {
         graphics.pose().popMatrix();
     }
 }
-
-        graphics.pose().popMatrix();
-    }
-}
