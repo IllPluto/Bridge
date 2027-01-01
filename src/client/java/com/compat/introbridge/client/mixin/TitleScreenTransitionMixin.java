@@ -1,8 +1,8 @@
 package com.compat.introbridge.client.mixin;
 
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.TitleScreen;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,7 +18,7 @@ public class TitleScreenTransitionMixin {
     private static final long DURATION_MS = 1200L; // 1.2s smooth fade/zoom
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void introbridge$renderTransition(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void introbridge$renderTransition(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (introbridge$startTime == -1L) {
             introbridge$startTime = System.currentTimeMillis();
         }
@@ -30,18 +30,18 @@ public class TitleScreenTransitionMixin {
 
         float progress = (float) elapsed / (float) DURATION_MS;
         float alpha = 1.0F - (progress * progress);
-        int width = context.getScaledWindowWidth();
-        int height = context.getScaledWindowHeight();
+        int width = graphics.guiWidth();
+        int height = graphics.guiHeight();
 
-        context.getMatrices().push();
+        graphics.pose().pushMatrix();
         float scale = 1.0F + (progress * 0.08F);
-        context.getMatrices().translate(width / 2.0F, height / 2.0F, 0.0F);
-        context.getMatrices().scale(scale, scale, 1.0F);
-        context.getMatrices().translate(-width / 2.0F, -height / 2.0F, 0.0F);
+        graphics.pose().translate(width / 2.0F, height / 2.0F);
+        graphics.pose().scale(scale, scale);
+        graphics.pose().translate(-width / 2.0F, -height / 2.0F);
 
-        int color = ((int) (MathHelper.clamp(alpha, 0.0F, 1.0F) * 255.0F) << 24);
-        context.fill(0, 0, width, height, color);
+        int color = ((int) (Mth.clamp(alpha, 0.0F, 1.0F) * 255.0F) << 24);
+        graphics.fill(0, 0, width, height, color);
 
-        context.getMatrices().pop();
+        graphics.pose().popMatrix();
     }
 }
