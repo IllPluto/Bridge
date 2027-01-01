@@ -3,7 +3,8 @@
 	"package": "com.compat.introbridge.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ExampleClientMixin"
+		"ExampleClientMixin",
+		"TitleScreenTransitionMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
