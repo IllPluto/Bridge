@@ -1,6 +1,6 @@
 package com.compat.introbridge.client.mixin;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,8 +17,8 @@ public class TitleScreenTransitionMixin {
     @Unique
     private static final long DURATION_MS = 1200L; // 1.2s smooth fade/zoom
 
-    @Inject(method = "render", at = @At("TAIL"))
-    private void introbridge$renderTransition(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void introbridge$renderTransition(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (introbridge$startTime == -1L) {
             introbridge$startTime = System.currentTimeMillis();
         }
@@ -41,6 +41,10 @@ public class TitleScreenTransitionMixin {
 
         int color = ((int) (Mth.clamp(alpha, 0.0F, 1.0F) * 255.0F) << 24);
         graphics.fill(0, 0, width, height, color);
+
+        graphics.pose().popMatrix();
+    }
+}
 
         graphics.pose().popMatrix();
     }
