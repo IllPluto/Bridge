@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "reimagined-intro-v4-x-dream-menu",
+	"version": "${version}",
+	"name": "Reimagined Intro v4 x Dream Menu",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/reimagined-intro-v4-x-dream-menu/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.compat.introbridge.ReimaginedIntroV4XDreamMenu"
+		],
+		"client": [
+			"com.compat.introbridge.client.ReimaginedIntroV4XDreamMenuClient"
+		]
+	},
+	"mixins": [
+		"reimagined-intro-v4-x-dream-menu.mixins.json",
+		{
+			"config": "reimagined-intro-v4-x-dream-menu.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
